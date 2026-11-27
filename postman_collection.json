@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "AI Hub PC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/health",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Models",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/models",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "models"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"model\": \"llama3:8b\", \"messages\": [{\"role\": \"user\", \"content\": \"Привет! Кто ты?\"}], \"temperature\": 0.7}"
+        },
+        "url": {
+          "raw": "{{base}}/api/chat",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chat (stream)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"model\": \"llama3:8b\", \"messages\": [{\"role\": \"user\", \"content\": \"Расскажи анекдот\"}], \"stream\": true}"
+        },
+        "url": {
+          "raw": "{{base}}/api/chat/stream",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "chat",
+            "stream"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Transcribe",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base}}/api/transcribe",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "transcribe"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate image",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\": \"кот в очках\", \"width\": 512, \"height\": 512}"
+        },
+        "url": {
+          "raw": "{{base}}/api/images/generate",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "images",
+            "generate"
+          ]
+        }
+      }
+    }
+  ]
+}
