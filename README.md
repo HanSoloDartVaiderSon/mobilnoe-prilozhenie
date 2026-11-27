@@ -52,7 +52,14 @@ docker compose up --build
 ```bash
 pytest -v
 ```
-Затем импортируйте `postman_collection.json` в Postman и прогоните коллекцию.
+Все 5 тестов должны пройти (health, models, chat, валидация, отклонение неверного формата аудио).
+
+### Прогон в Postman
+1. Поднимите сервис (см. «Быстрый старт») и удостоверьтесь, что Ollama запущен, а модель `llama3:8b` скачана (`ollama pull llama3:8b`).
+2. Для запроса **Transcribe** нужна работающая библиотека `faster-whisper` — модель скачается при первом запросе. Образец аудио есть в `samples/test_audio.wav`.
+3. Для **Generate image** запустите ComfyUI на `http://localhost:8188` (иначе вернётся 503 — это штатное поведение).
+4. В Postman: **Import → drag-and-drop `postman_collection.json`**, затем прогоняйте запросы по порядку: Health → Models → Chat → Chat (stream) → Transcribe → Generate image.
+5. Переменная `base` уже указывает на `http://127.0.0.1:8000` — менять не нужно.
 
 ## Фичи
 - `POST /api/chat` — чат с любой моделью Ollama, режим стриминга по SSE.
@@ -81,6 +88,8 @@ ai-hub-pc/
 ├── tests/
 │   ├── conftest.py
 │   └── test_api.py
+├── samples/
+│   └── test_audio.wav      # образец для запроса Transcribe
 ├── docker-compose.yml
 ├── postman_collection.json
 ├── PITCH.md               # сценарий выступления на 5 минут

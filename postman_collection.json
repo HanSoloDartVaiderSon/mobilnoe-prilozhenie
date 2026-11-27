@@ -104,7 +104,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": []
+              "src": "samples/test_audio.wav"
             }
           ]
         },
