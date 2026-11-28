@@ -3,5 +3,6 @@ __pycache__/
 .env
 uploads/
 .venv/
+.venv312/
 .pytest_cache/
 *.log

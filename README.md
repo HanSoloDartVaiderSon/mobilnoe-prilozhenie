@@ -48,11 +48,29 @@ cp .env.example .env
 docker compose up --build
 ```
 
+## Транскрипция на Windows с GPU (faster-whisper)
+Транскрипция использует `faster-whisper` (ctranslate2), который требует CUDA-библиотеки. Проверено на Windows + NVIDIA:
+1. Используйте **Python 3.12** (`faster-whisper` не ставится на Python 3.15 — нет `onnxruntime`).
+2. Установите зависимости и совместимый PyAV (без него падает `metadata_errors`):
+   ```bash
+   pip install -r requirements.txt
+   pip install "av<14"
+   ```
+3. Поставьте CUDA-библиотеки, которые ctranslate2 ищет по имени (`cublas64_12.dll`, `cudnn`):
+   ```bash
+   pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
+   ```
+   Если их нет в `PATH`, добавьте папки пакетов при запуске (Windows):
+   ```powershell
+   $env:PATH = ".venv\Lib\site-packages\nvidia\cublas\bin;.venv\Lib\site-packages\nvidia\cudnn\bin;" + $env:PATH
+   ```
+4. Запустите и проверьте транскрипцию образцом `samples/test_audio.wav`. Модель whisper скачается при первом запросе.
+
 ## Проверка
 ```bash
 pytest -v
 ```
-Все 5 тестов должны пройти (health, models, chat, валидация, отклонение неверного формата аудио).
+Все 6 тестов должны пройти (health, models, chat, валидация, не-стриминговый чат, отклонение неверного формата аудио).
 
 ### Прогон в Postman
 1. Поднимите сервис (см. «Быстрый старт») и удостоверьтесь, что Ollama запущен, а модель `llama3:8b` скачана (`ollama pull llama3:8b`).
